@@ -178,37 +178,6 @@ src/
 | `npm run build` | Compila TypeScript y genera build de producción |
 | `npm run preview` | Previsualiza el build de producción localmente |
 
-## Solución al error al subir a GitHub
-
-Al ejecutar:
-
-```bash
-git push -u origin master
-```
-
-apareció:
-
-```
-error: src refspec master does not match any
-error: failed to push some refs to '...'
-```
-
-**Causa:** ejecutaste `git init` pero nunca hiciste un `git commit`, por lo que no existe ninguna rama (`master` ni `main`) en tu repositorio local.
-
-**Solución:**
-
-```bash
-git add .
-git commit -m "feat: initial commit - CRUD de Firebase"
-git branch -M main
-git remote add origin https://github.com/HeikyuDev/CRUD-Firebase.git
-git push -u origin main
-```
-
-Notas:
-- GitHub usa por defecto la rama `main` (no `master`), por eso se renombra la rama con `git branch -M main`.
-- Si ya ejecutaste `git remote add origin` antes, no hace falta repetirlo.
-
 ## Licencia
 
 Proyecto educativo.
